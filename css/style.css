@@ -1,0 +1,519 @@
+@charset "UTF-8";
+
+/* =========================================================
+   characters_sample 共通スタイル
+   ---------------------------------------------------------
+   色を変えたいときは、下の「:root」の中の値を書き換えると
+   サイト全体の色がまとめて変わります。
+   ========================================================= */
+
+:root {
+  --color-bg: #f7f5f0;          /* 背景（生成り色） */
+  --color-surface: #ffffff;     /* カードなどの白い面 */
+  --color-text: #3d424a;        /* 本文の文字色 */
+  --color-text-sub: #8a9098;    /* 補足の文字色 */
+  --color-accent: #6f8ca6;      /* 差し色（くすんだ青） */
+  --color-accent-light: #e3eaf0;/* 差し色の薄い版 */
+  --color-line: #dcdcd6;        /* 線の色 */
+
+  --font-ja: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-en: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+/* ---------- 基本 ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ja);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- ヘッダー ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 56px 20px 32px;
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.site-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--color-text-sub);
+}
+
+/* 見出しの飾り（◇ と細い線） */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 0;
+  color: var(--color-accent);
+  font-size: 10px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 60px;
+  height: 1px;
+  background-color: var(--color-accent);
+  opacity: 0.5;
+}
+
+/* ---------- メイン ---------- */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ---------- 一覧ページ：キャラクターカード ---------- */
+
+.chara-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px 24px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.chara-card a {
+  display: block;
+  background-color: var(--color-surface);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(60, 70, 80, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* マウスを乗せたとき、少し浮き上がる */
+.chara-card a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(60, 70, 80, 0.12);
+}
+
+.chara-card-image {
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-accent-light);
+  overflow: hidden;
+}
+
+.chara-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.chara-card a:hover .chara-card-image img {
+  transform: scale(1.05);
+}
+
+.chara-card-body {
+  padding: 16px 16px 20px;
+  text-align: center;
+}
+
+.system-label {
+  display: inline-block;
+  padding: 0 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: 20px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--color-accent);
+}
+
+.chara-card-name {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.chara-card-name-en {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 詳細ページ ---------- */
+
+.chara-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.chara-name {
+  margin: 12px 0 0;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.chara-name-en {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 20px;
+  /* font-style: italic; */
+  color: var(--color-text-sub);
+}
+
+/* 画像とプロフィールを横に並べる（スマホでは縦） */
+.chara-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.chara-image {
+  margin: 0;
+  background-color: var(--color-surface);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.chara-image img {
+  width: 100%;
+}
+
+.chara-image figcaption {
+  padding: 8px 12px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--color-text-sub);
+}
+
+/* セクション共通（ウィンドウ同士の間隔） */
+.section {
+  margin-top: 20px;
+}
+
+.chara-main .section {
+  margin-top: 0;
+}
+
+/* ---------- 開閉できるウィンドウ（アコーディオン） ----------
+   HTML の <details> が「ウィンドウ全体」、
+   <summary> が「クリックで開閉する見出し」です。
+   <details open> のように open を付けると、最初から開いた状態になります。 */
+
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 0 24px 24px;
+  overflow: hidden;
+}
+
+/* 閉じているときは下の余白をなくす */
+.panel:not([open]) {
+  padding-bottom: 0;
+}
+
+/* 見出し（クリックする部分） */
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -24px 20px;        /* 左右いっぱいまで色を広げる */
+  padding: 14px 24px;
+  background-color: var(--color-accent-light);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  cursor: pointer;             /* マウスを乗せると指の形になる */
+  list-style: none;            /* ブラウザ標準の三角マークを消す */
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+.panel:not([open]) > .panel-title {
+  margin-bottom: 0;
+}
+
+/* Safari 用：標準の三角マークを消す */
+.panel-title::-webkit-details-marker {
+  display: none;
+}
+
+.panel-title:hover {
+  background-color: #d5e0e9;
+}
+
+/* キーボード操作で選んだときの枠 */
+.panel-title:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* 見出しの左の飾り */
+.panel-title::before {
+  content: "◇";
+  font-size: 11px;
+}
+
+/* 見出しの右の「＋」マーク（開くと回転して「×」になる） */
+.panel-title::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+
+.panel[open] > .panel-title::after {
+  transform: rotate(45deg);
+}
+
+/* プロフィール表 */
+.profile {
+  margin: 0;
+}
+
+.profile div {
+  display: flex;
+  border-bottom: 1px dashed var(--color-line);
+  padding: 8px 4px;
+}
+
+.profile dt {
+  width: 6em;
+  flex-shrink: 0;
+  color: var(--color-text-sub);
+  font-size: 13px;
+}
+
+.profile dd {
+  margin: 0;
+}
+
+/* 能力値 */
+/* 能力値は2段に分けて並べる
+   1段目（STR〜EDU）：8列 ／ 2段目（HP〜知識）：6列
+   どちらも横幅いっぱいに均等に広がるので、行の右端がそろいます。
+   スマホでは下の @media の中で 4列 ／ 3列 に切り替えます。 */
+.stats {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.stats-base {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.stats-sub {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.stats div {
+  background-color: var(--color-bg);
+  border-radius: 4px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stats dt {
+  white-space: nowrap;   /* 「アイデア」などが途中で折り返さないように */
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+/* 技能 */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 32px;
+  margin: 0;
+}
+
+.skills div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--color-line);
+  padding: 8px 4px;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+/* 概要 */
+.quote {
+  margin: 0 0 20px;
+  padding: 16px 24px;
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-accent-light);
+  font-size: 16px;
+}
+
+.overview p {
+  margin: 0 0 0em;
+}
+
+.overview p.mb5 {
+  margin-bottom: 1em;
+}
+
+.overview p:last-child {
+  margin-bottom: 0;
+}
+
+/* 通過シナリオ */
+.scenario-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scenario-list li {
+  background-color: var(--color-bg);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+}
+
+.scenario-title {
+  display: block;
+  font-weight: 500;
+}
+
+.scenario-meta {
+  display: inline;
+  font-size: 12px;
+  margin: 8px;
+  color: var(--color-text-sub);
+}
+
+
+/* 一覧へ戻るボタン */
+.back {
+  text-align: center;
+  margin-top: 64px;
+}
+
+.back a {
+  display: inline-block;
+  padding: 10px 48px;
+  border: 1px solid var(--color-accent);
+  border-radius: 40px;
+  color: var(--color-accent);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.back a:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- フッター ---------- */
+
+.site-footer {
+  padding: 32px 20px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- スマホ表示（画面幅 768px 以下） ---------- */
+
+@media (max-width: 768px) {
+  .site-title {
+    font-size: 30px;
+  }
+
+  .chara-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+
+  .chara-card-name {
+    font-size: 15px;
+  }
+
+  .chara-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .chara-name {
+    font-size: 26px;
+  }
+}
+
+/* ---------- さらに狭い画面（画面幅 640px 以下）：能力値を 4列 ／ 3列 に ---------- */
+
+@media (max-width: 640px) {
+  .stats-base {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stats-sub {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats,
+  .stats-sub {
+    gap: 8px;
+  }
+
+  .stats-sub {
+    margin-top: 8px;
+  }
+
+  /* ウィンドウ内の左右の余白も少し詰める */
+  .panel {
+    padding: 0 16px 16px;
+  }
+
+  .panel-title {
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 12px 16px;
+  }
+}

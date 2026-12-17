@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <!-- 仮の画像です。本物の立ち絵ができたら差し替えてください -->
+  <rect width="600" height="600" fill="#e3eaf0"/>
+  <circle cx="300" cy="230" r="90" fill="#c5d3df"/>
+  <path d="M120 560 C120 420 200 350 300 350 C400 350 480 420 480 560 Z" fill="#c5d3df"/>
+  <text x="300" y="590" text-anchor="middle" font-family="serif" font-size="28" letter-spacing="6" fill="#6f8ca6">NO IMAGE</text>
+</svg>
