@@ -109,7 +109,7 @@ main {
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* マウスを乗せたとき、少し浮き上がる */
+
 .chara-card a:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(60, 70, 80, 0.12);
@@ -161,7 +161,7 @@ main {
   color: var(--color-text-sub);
 }
 
-/* ---------- 詳細ページ ---------- */
+/*詳細ページ*/
 
 .chara-header {
   text-align: center;
@@ -183,7 +183,7 @@ main {
   color: var(--color-text-sub);
 }
 
-/* 画像とプロフィールを横に並べる（スマホでは縦） */
+
 .chara-main {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -209,7 +209,7 @@ main {
   color: var(--color-text-sub);
 }
 
-/* セクション共通（ウィンドウ同士の間隔） */
+
 .section {
   margin-top: 20px;
 }
@@ -218,10 +218,6 @@ main {
   margin-top: 0;
 }
 
-/* ---------- 開閉できるウィンドウ（アコーディオン） ----------
-   HTML の <details> が「ウィンドウ全体」、
-   <summary> が「クリックで開閉する見出し」です。
-   <details open> のように open を付けると、最初から開いた状態になります。 */
 
 .panel {
   background-color: var(--color-surface);
@@ -231,25 +227,25 @@ main {
   overflow: hidden;
 }
 
-/* 閉じているときは下の余白をなくす */
+
 .panel:not([open]) {
   padding-bottom: 0;
 }
 
-/* 見出し（クリックする部分） */
+
 .panel-title {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 -24px 20px;        /* 左右いっぱいまで色を広げる */
+  margin: 0 -24px 20px;
   padding: 14px 24px;
   background-color: var(--color-accent-light);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.2em;
   color: var(--color-accent);
-  cursor: pointer;             /* マウスを乗せると指の形になる */
-  list-style: none;            /* ブラウザ標準の三角マークを消す */
+  cursor: pointer;
+  list-style: none;
   user-select: none;
   transition: background-color 0.3s;
 }
@@ -258,7 +254,7 @@ main {
   margin-bottom: 0;
 }
 
-/* Safari 用：標準の三角マークを消す */
+
 .panel-title::-webkit-details-marker {
   display: none;
 }
@@ -267,19 +263,19 @@ main {
   background-color: #d5e0e9;
 }
 
-/* キーボード操作で選んだときの枠 */
+
 .panel-title:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
-/* 見出しの左の飾り */
+
 .panel-title::before {
   content: "◇";
   font-size: 11px;
 }
 
-/* 見出しの右の「＋」マーク（開くと回転して「×」になる） */
+
 .panel-title::after {
   content: "+";
   margin-left: auto;
@@ -292,7 +288,7 @@ main {
   transform: rotate(45deg);
 }
 
-/* プロフィール表 */
+
 .profile {
   margin: 0;
 }
@@ -314,11 +310,7 @@ main {
   margin: 0;
 }
 
-/* 能力値 */
-/* 能力値は2段に分けて並べる
-   1段目（STR〜EDU）：8列 ／ 2段目（HP〜知識）：6列
-   どちらも横幅いっぱいに均等に広がるので、行の右端がそろいます。
-   スマホでは下の @media の中で 4列 ／ 3列 に切り替えます。 */
+
 .stats {
   display: grid;
   gap: 10px;
@@ -342,7 +334,7 @@ main {
 }
 
 .stats dt {
-  white-space: nowrap;   /* 「アイデア」などが途中で折り返さないように */
+  white-space: nowrap;
   font-family: var(--font-en);
   font-size: 13px;
   letter-spacing: 0.1em;
@@ -355,7 +347,7 @@ main {
   line-height: 1.4;
 }
 
-/* 技能 */
+
 .skills {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -374,7 +366,7 @@ main {
   margin: 0;
 }
 
-/* 概要 */
+
 .quote {
   margin: 0 0 20px;
   padding: 16px 24px;
@@ -395,7 +387,7 @@ main {
   margin-bottom: 0;
 }
 
-/* 通過シナリオ */
+
 .scenario-list {
   list-style: none;
   margin: 0;
@@ -422,7 +414,7 @@ main {
 }
 
 
-/* 一覧へ戻るボタン */
+
 .back {
   text-align: center;
   margin-top: 64px;
@@ -442,7 +434,7 @@ main {
   color: #fff;
 }
 
-/* ---------- フッター ---------- */
+
 
 .site-footer {
   padding: 32px 20px;
@@ -452,7 +444,7 @@ main {
   color: var(--color-text-sub);
 }
 
-/* ---------- スマホ表示（画面幅 768px 以下） ---------- */
+
 
 @media (max-width: 768px) {
   .site-title {
@@ -478,7 +470,7 @@ main {
   }
 }
 
-/* ---------- さらに狭い画面（画面幅 640px 以下）：能力値を 4列 ／ 3列 に ---------- */
+
 
 @media (max-width: 640px) {
   .stats-base {
@@ -498,7 +490,7 @@ main {
     margin-top: 8px;
   }
 
-  /* ウィンドウ内の左右の余白も少し詰める */
+
   .panel {
     padding: 0 16px 16px;
   }
