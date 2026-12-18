@@ -1,26 +1,19 @@
 @charset "UTF-8";
 
-/* =========================================================
-   characters_sample 共通スタイル
-   ---------------------------------------------------------
-   色を変えたいときは、下の「:root」の中の値を書き換えると
-   サイト全体の色がまとめて変わります。
-   ========================================================= */
-
 :root {
-  --color-bg: #f7f5f0;          /* 背景（生成り色） */
-  --color-surface: #ffffff;     /* カードなどの白い面 */
-  --color-text: #3d424a;        /* 本文の文字色 */
-  --color-text-sub: #8a9098;    /* 補足の文字色 */
-  --color-accent: #6f8ca6;      /* 差し色（くすんだ青） */
-  --color-accent-light: #e3eaf0;/* 差し色の薄い版 */
-  --color-line: #dcdcd6;        /* 線の色 */
+  --color-bg: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-text: #3d424a;
+  --color-text-sub: #8a9098;
+  --color-accent: #6f8ca6;
+  --color-accent-light: #e3eaf0;
+  --color-line: #dcdcd6;
 
   --font-ja: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --font-en: "Cormorant Garamond", "Times New Roman", serif;
 }
 
-/* ---------- 基本 ---------- */
+
 
 * {
   box-sizing: border-box;
@@ -46,7 +39,6 @@ img {
   display: block;
 }
 
-/* ---------- ヘッダー ---------- */
 
 .site-header {
   text-align: center;
@@ -69,7 +61,7 @@ img {
   color: var(--color-text-sub);
 }
 
-/* 見出しの飾り（◇ と細い線） */
+
 .ornament {
   display: flex;
   align-items: center;
@@ -89,7 +81,7 @@ img {
   opacity: 0.5;
 }
 
-/* ---------- メイン ---------- */
+
 
 main {
   max-width: 1080px;
@@ -97,12 +89,12 @@ main {
   padding: 0 20px 80px;
 }
 
-/* ---------- 一覧ページ：キャラクターカード ---------- */
+
 
 .chara-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 32px 24px;
+  gap: 48px 48px;
   list-style: none;
   margin: 24px 0 0;
   padding: 0;
